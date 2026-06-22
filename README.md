@@ -24,3 +24,11 @@ GET /services/java/sample-java-websocket-decorator/demo/websocket/WebsocketStatu
 ```
 
 Returns `{"registered": true}` when the `"java-chat"` endpoint is active.
+
+## Websocket styles
+
+- **Reflective** — `ChatHandler` (an `@Websocket` class with `onOpen`/`onMessage`/… by name).
+- **Strong interface** — `EchoHandler implements WebsocketHandler` (override only what you need).
+- **Method-level annotations** — `TickerHandler` with `@OnOpen`/`@OnMessage`/`@OnClose`.
+
+See the [Develop guide](https://www.dirigible.io/help/develop/websockets/) and the [Java SDK](https://www.dirigible.io/sdk/).
