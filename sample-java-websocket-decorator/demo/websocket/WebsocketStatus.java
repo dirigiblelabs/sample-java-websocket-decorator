@@ -21,7 +21,9 @@ public class WebsocketStatus {
     @Get("/status")
     public Map<String, Object> status() {
         JavaWebsocketRegistry registry = BeanProvider.getBean(JavaWebsocketRegistry.class);
-        return Map.of("registered", registry.contains(ChatHandler.ENDPOINT));
+        return Map.of(
+                "chat", registry.contains(ChatHandler.ENDPOINT), // interface style (ChatHandler)
+                "ticker", registry.contains("java-ticker")); // annotation style (TickerHandler @OnX)
     }
 
 }
