@@ -8,12 +8,13 @@ import org.eclipse.dirigible.sdk.http.Get;
 import org.eclipse.dirigible.engine.java.websocket.JavaWebsocketRegistry;
 
 /**
- * REST endpoint that reports whether {@link ChatHandler} was registered in the
- * {@code JavaWebsocketRegistry} after publish.
+ * REST endpoint that reports whether both websocket handlers were registered in the
+ * {@code JavaWebsocketRegistry} after publish — the self-describing {@link ChatHandler} (endpoint
+ * {@code "java-chat"}) and the method-level {@code TickerHandler} (endpoint {@code "java-ticker"}).
  *
  * <p>
  * {@code GET /services/java/sample-java-websocket-decorator/demo/websocket/WebsocketStatus/status}
- * returns {@code {"registered": true}} when the {@code "java-chat"} handler is active.
+ * returns {@code {"chat": true, "ticker": true}} when both handlers are active.
  */
 @Controller
 public class WebsocketStatus {
